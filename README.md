@@ -1,41 +1,10 @@
-# 🎓 以考促学答题系统
+---
+title: 以考促学答题系统
+emoji: 🎓
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+pinned: false
+---
 
-## 快速启动
-```bash
-cd quiz-system
-./start.sh
-```
-浏览器访问 http://localhost:8000
-
-**默认管理员账号：** admin / admin123
-
-## 环境变量（AI功能）
-```bash
-export OPENAI_API_KEY=你的API密钥
-export OPENAI_BASE_URL=https://api.openai.com/v1   # 可替换国内代理
-export OPENAI_MODEL=gpt-4o
-```
-
-## 功能说明
-| 功能 | 说明 |
-|------|------|
-| 知识库 | 上传 PDF/Word/TXT，作为AI出题素材 |
-| 题库管理 | 创建题库，支持手动/Excel批量/AI生成 |
-| 题目类型 | 单选、多选、判断题 |
-| 考试管理 | 设置时限、及格线、题目数量、随机排序 |
-| 验证码 | 统一验证码，启用后外部人员凭码作答 |
-| 答题后解析 | 每题答完即时显示答案+解析+考点出处 |
-| 答题分析 | 完整的得分统计、分布分析 |
-| 错题训练 | 答完后自动汇总错题，支持二次巩固训练 |
-| 内外网通用 | 同一链接内外网均可访问 |
-
-## Excel导入格式
-| 列名 | 说明 |
-|------|------|
-| 类型 | 单选题 / 多选题 / 判断题 |
-| 题目 | 题目内容 |
-| 选项A~E | 选项内容 |
-| 答案 | 如 A、A,C、True/False |
-| 解析 | 答案解析 |
-| 考点出处 | 如：第二章第一节 |
-| 难度 | 1-5 |
+# 以考促学答题系统
