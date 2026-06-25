@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: quiz-system
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: quiz-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: admin123
+      - key: OPENAI_API_KEY
+        value: sk-mg-g3pzwbflqx5gcxhfc7rhdju4ren24ry5rnutloy
+      - key: OPENAI_BASE_URL
+        value: https://model.zhenguanyu.com/v1
+      - key: OPENAI_MODEL
+        value: gpt-4o
+      - key: UPLOAD_DIR
+        value: /tmp/uploads
+
+databases:
+  - name: quiz-db
+    databaseName: quiz
+    user: quiz_user
+    plan: free

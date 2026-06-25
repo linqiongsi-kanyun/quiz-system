@@ -55,5 +55,13 @@ async def quiz_page(exam_id: int):
 async def quiz_index():
     return FileResponse(str(static_dir / "quiz.html"))
 
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+@app.get("/ping")
+async def ping():
+    return "pong"
+
 if __name__ == "__main__":
     uvicorn.run("main:app", host=HOST, port=PORT, reload=False)
