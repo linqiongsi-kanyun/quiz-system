@@ -1,10 +1,11 @@
----
-title: 以考促学答题系统
-emoji: 🎓
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-pinned: false
----
+# 🎓 以考促学答题系统
 
-# 以考促学答题系统
+以考促学，答题学习平台。
+
+## 功能
+- 知识库上传（PDF/Word/TXT）
+- AI 自动生成题目
+- 单选、多选、判断题
+- 答题后显示解析+考点
+- 错题巩固训练
+- 验证码外网访问
