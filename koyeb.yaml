@@ -1,0 +1,28 @@
+name: quiz-system
+services:
+  - name: web
+    git:
+      repository: https://github.com/linqiongsi-kanyun/quiz-system
+      branch: main
+    build:
+      buildpack:
+        build_command: pip install -r requirements.txt
+        run_command: uvicorn main:app --host 0.0.0.0 --port 8000
+    env:
+      - key: DATABASE_URL
+        value: postgresql://postgres:mdbpsjtwvqkygvuuebjj@db.wfodjlmwovyrstxbjcut.supabase.co:5432/postgres
+      - key: OPENAI_API_KEY
+        value: sk-mg-g3pzwbflqx5gcxhfc7rhdju4ren24ry5rnutloy
+      - key: OPENAI_BASE_URL
+        value: https://model.zhenguanyu.com/v1
+      - key: OPENAI_MODEL
+        value: gpt-4o
+      - key: UPLOAD_DIR
+        value: /tmp/uploads
+    ports:
+      - port: 8000
+        protocol: http
+    regions:
+      - sin
+    instance_types:
+      - nano
